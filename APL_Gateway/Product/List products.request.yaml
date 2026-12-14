@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Product list is public and returns data', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.json().data).to.be.an('array');
+      });
+    language: text/javascript
+order: 1000

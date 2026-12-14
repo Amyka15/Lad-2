@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  X-User-Id: admin-forged-user
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Identity comes from the signed token, not a forged header', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.json().sub).to.eql('u1');
+      });
+    language: text/javascript
+order: 5000

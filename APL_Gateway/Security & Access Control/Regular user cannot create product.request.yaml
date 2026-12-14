@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Forbidden Postman Product",
+      "price": 1,
+      "stock": 1
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Regular user is forbidden from product creation', function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 4000

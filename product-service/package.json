@@ -1,0 +1,1 @@
+{"name":"product-service","private":true,"scripts":{"dev":"node src/index.js","start":"node src/index.js"},"dependencies":{"express":"^4.21.2","mysql2":"^3.14.1"}}

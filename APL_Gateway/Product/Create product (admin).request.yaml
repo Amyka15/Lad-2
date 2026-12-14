@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{productName}} {{$timestamp}}",
+      "description": "Created by Postman collection",
+      "price": 99,
+      "stock": 10
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Admin can create a product', function () {
+        pm.response.to.have.status(201);
+        const body = pm.response.json();
+        pm.expect(body.id).to.exist;
+        pm.collectionVariables.set('createdProductId', String(body.id));
+      });
+    language: text/javascript
+order: 4000

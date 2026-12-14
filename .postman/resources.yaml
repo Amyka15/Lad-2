@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e2149a9d-0906-4092-8477-d0e2f00695ef
+
+localResources:
+  collections:
+    - ../APL_Gateway
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../APL_Gateway: b7ef2785-56f1-4c41-8ce3-2b7904e769a1

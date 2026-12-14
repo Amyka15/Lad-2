@@ -1,0 +1,22 @@
+$kind: collection
+description: Postman collection for the API gateway, authentication, product, cart, order, and security/access-control flows. Selectively run requests that create, update, delete, or place orders because they change data.
+variables:
+  baseUrl: http://localhost:8080
+  username: alice
+  password: alice123
+  adminUsername: admin
+  adminPassword: admin123
+  accessToken: ""
+  adminToken: ""
+  productId: "1"
+  productName: Postman Test Product
+  createdProductId: ""
+  qty: "1"
+  orderId: ""
+  idempotencyKey: ""
+auth:
+  - id: c2862019-e298-4ba0-9b8d-25152b98a9a5
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products?q=Mouse"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Product search returns matching products', function () {
+        pm.response.to.have.status(200);
+        const products = pm.response.json().data;
+        pm.expect(products).to.be.an('array');
+        pm.expect(products.some(function (product) { return product.name.includes('Mouse'); })).to.eql(true);
+      });
+    language: text/javascript
+order: 2000
