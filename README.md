@@ -1,4 +1,4 @@
-# Microservices Online Shop
+# Lad-2: Microservices Online Shop
 
 ## Run with Docker Compose
 
